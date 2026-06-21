@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<!-- Page Title -->
+<title>Goyol Shalom Nenrot - INS205 Assessment</title>
+
+<style>
+
+    /* General page styling */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        line-height: 1.6;
+    }
+
+    /* Main heading styling */
+    h1 {
+        text-align: center;
+    }
+
+    /* Section styling */
+    section {
+        border: 1px solid black;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    /* Email button styling */
+    #send-btn {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+
+    /* Hover effect for button */
+    #send-btn:hover {
+        cursor: pointer;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- Main Page Heading -->
+<h1>MY INS205 ASSESSMENT</h1>
+
+<!-- About Me Section -->
+<section>
+    <h2>About Me</h2>
+
+    <p>My name is Nenrot Shalom Goyol,i'm a student of Computer Science Department in the university of jos,currently at 200 level.My matriculation number is Uj/Ns/2024/0719.I'm mostly into football and other sports,video games and programming.</p>
+</section>
+
+<!-- About This Page Section -->
+<section>
+    <h2>About This Page</h2>
+
+    <p>
+        This webpage was created as part of my INS205 Continuous
+        Assessment. It demonstrates the use of HTML, CSS, and
+        JavaScript in building a simple personal webpage.
+    </p>
+</section>
+
+<!-- Contact Section -->
+<section>
+    <h2>Contact Me</h2>
+
+    <p>
+        Click the button below to send me an email.
+    </p>
+
+    <a href="mailto:2024NS0719@unijos.edu.ng">
+        <button id="send-btn">
+            Send Email
+        </button>
+    </a>
+</section>
+
+<!-- JavaScript code pasted below -->
+
+<script>
+        const matric = "UJ/2024/NS/0719";
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+</body>
+</html>
